@@ -6,7 +6,7 @@ const int TRIG = 2; // Trig do sensor
 const int ECHO = 3; // echo do sensor 
 const int INFRAVERMELHO = 4;
 const int BUZZER = 6;
-const int SERVO_MOTOR = 9;
+const int PINO_SERVO = 9;
 
 // Distancia de percepção do sensor
 const int DISTANCIA_LIMITE = 20;
@@ -15,17 +15,17 @@ const unsigned long TEMPO_SAIDA = 300;
 // Criando o servo motor
 Servo porta;
 
-bool portaAberta = false;
+bool pessoaPresente = false;
 unsigned long ultimaDeteccao = 0;
 
 void setup() {
-  pinMode(TRING, OUTPUT);
+  pinMode(TRIG, OUTPUT);
   pinMode(ECHO, INPUT);
   pinMode(BUZZER, OUTPUT);
-  pinMode(INFRAVERMEOLHO, INPUT);
+  pinMode(INFRAVERMELHO, INPUT);
 
   porta.attach(PINO_SERVO);
-  porta.white(0);
+  porta.write(0);
 }
 
 void loop() {
