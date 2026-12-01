@@ -4,46 +4,28 @@
 // Definindo os pinos dos componentes
 const int TRIG = 2; // Trig do sensor
 const int ECHO = 3; // echo do sensor 
-const int SENSOR_IR = 4;
+const int INFRAVERMELHO = 4;
 const int BUZZER = 6;
-const int MOTOR = 9;
+const int SERVO_MOTOR = 9;
 
-// Frequencias do som Ding-Dong
-const int DING = 2000;
-const int DONG = 1500;
-const int TEMPO_FECHAMENTO = 3000;
-const int TEMPO_SOM = 150;
+// Distancia de percepção do sensor
+const int DISTANCIA_LIMITE = 20;
+const unsigned long TEMPO_SAIDA = 300;
 
 // Criando o servo motor
-Servo motor;
+Servo porta;
 
 bool portaAberta = false;
-unsigned long tempoInicial = 0;
-unsigned long tempoBuzzer = 0;
-bool buzzerLigado = false;
-
-int etapaBuzzer = 0;
-
-// Funcao para iniciar o som Ding-Dong
-void iniciarDingDong() {
-  tone(BUZZER, DING);
-  buzzerLigado = true;
-  etapaBuzzer = 1;
-  tempoBuzzer = millis();
-}
+unsigned long ultimaDeteccao = 0;
 
 void setup() {
-  // Configurando os pinos
-  pinMode(TRIG, OUTPUT);
+  pinMode(TRING, OUTPUT);
   pinMode(ECHO, INPUT);
-  pinMode(SENSOR_IR, INPUT);
   pinMode(BUZZER, OUTPUT);
+  pinMode(INFRAVERMEOLHO, INPUT);
 
-  // Iniciando os componentes
-  motor.attach(MOTOR);
-  motor.write(0);
-
-  digitalWrite(BUZZER, LOW);
+  porta.attach(PINO_SERVO);
+  porta.white(0);
 }
 
 void loop() {
