@@ -79,3 +79,11 @@ bool temPessoa() {
   int distancia = duracao * 0.0343 / 2;
   return distancia <= DISTANCIA_LIMITE;
 }
+
+void tocarSom() {
+  tone(BUZZER, 988);
+  delay(300);
+  tone(BUZZER, 784);
+  delay(500);
+  noTone(BUZZER);
+}
